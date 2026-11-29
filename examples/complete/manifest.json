@@ -4,7 +4,7 @@
   "flightId": "7d9e1f20-3a4b-4c5d-9e6f-7a8b9c0d1e2f",
   "createdAt": "2026-08-14T11:40:00.000Z",
   "producer": {
-    "name": "FlightRecorder",
+    "name": "Cumulo Vario",
     "version": "0.3.0",
     "platform": "android"
   },
@@ -13,8 +13,8 @@
       "path": "flight.json",
       "role": "flight",
       "mediaType": "application/json",
-      "size": 1905,
-      "sha256": "d14f3877a54968e526af4ddb9b0738a9eec19d3ebc9aa43d710a5293dd2dcfde"
+      "size": 1903,
+      "sha256": "91d64644c07026f0b3be91235ff029549310d95945c394779c370339d8b454dc"
     },
     {
       "path": "track.csv",
@@ -55,8 +55,8 @@
       "path": "track.gpx",
       "role": "track-gpx",
       "mediaType": "application/gpx+xml",
-      "size": 179354,
-      "sha256": "e870ba9465c10fed3c57fada42511cd246f457b3800bdd0832308311017fb5e9"
+      "size": 179352,
+      "sha256": "bd35834130367c3c421da402c3c55c3963b9603d40a7bc2b81a45eddb67d7a2a"
     },
     {
       "path": "media/0001.png",

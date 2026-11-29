@@ -3,7 +3,7 @@
  * Valide un ou plusieurs fichiers FXF.
  *   node bin/fxf-validate.ts [--strict] [--json] fichier.fxf…
  * Code de sortie : 0 si tous les fichiers sont valides, 1 sinon, 2 pour un usage incorrect.
- * Pensé pour les tests et la CI des producteurs (FlightRecorder : --strict).
+ * Pensé pour les tests et la CI des producteurs (avec --strict).
  */
 
 import { readFileSync } from 'node:fs';

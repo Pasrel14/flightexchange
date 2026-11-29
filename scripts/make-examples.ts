@@ -16,7 +16,7 @@ import { syntheticFlight, TAKEOFF, LANDING, TAKEOFF_T, LANDING_T, GEOID_N, FLIGH
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const CREATED_AT = new Date('2026-08-14T11:40:00.000Z');
-const PRODUCER = { name: 'FlightRecorder', version: '0.3.0', platform: 'android' };
+const PRODUCER = { name: 'Cumulo Vario', version: '0.3.0', platform: 'android' };
 const iso = (t: number) => new Date(t).toISOString();
 const round = (v: number, d = 1) => Math.round(v * 10 ** d) / 10 ** d;
 
@@ -64,7 +64,7 @@ const completeFlight: FlightInfo = {
     gaps: [{ start: iso(TAKEOFF_T + 699_000), end: iso(TAKEOFF_T + 706_000) }],
   },
   media: [{ path: 'media/0001.png', caption: 'Vue sur le lac', takenAt: iso(TAKEOFF_T + 600_000) }],
-  extensions: { 'com.flightrecorder': { sessionId: 42, engineVersion: '2.1' } },
+  extensions: { 'fly.cumulo.vario': { sessionId: 42, engineVersion: '2.1' } },
 };
 
 // Décollage détecté automatiquement, atterrissage déclaré par le pilote (« J'ai atterri »).
@@ -92,7 +92,7 @@ function gpxOf(track: TrackPoint[]): string {
   const pts = track
     .map((p) => `      <trkpt lat="${p.lat.toFixed(7)}" lon="${p.lon.toFixed(7)}"><ele>${(p.altMsl ?? 0).toFixed(1)}</ele><time>${iso(p.t)}</time></trkpt>`)
     .join('\n');
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="FlightRecorder" xmlns="http://www.topografix.com/GPX/1/1">\n  <trk>\n    <trkseg>\n${pts}\n    </trkseg>\n  </trk>\n</gpx>\n`;
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Cumulo Vario" xmlns="http://www.topografix.com/GPX/1/1">\n  <trk>\n    <trkseg>\n${pts}\n    </trkseg>\n  </trk>\n</gpx>\n`;
 }
 
 // ---------- outils pour fabriquer des archives volontairement défectueuses ----------
@@ -190,7 +190,7 @@ const cases: Case[] = [
     name: 'valid/custom-event-types',
     description: 'Types d’événements inconnus : acceptés en lecture ; en mode strict, le type sans préfixe de domaine est refusé.',
     data: await variant(complete, (f) => {
-      f['events.csv'] = enc.encode(dec.decode(f['events.csv']) + `${LANDING_T},com.flightrecorder.battery_low,0.15\n${LANDING_T + 1000},thermal_exit,\n`);
+      f['events.csv'] = enc.encode(dec.decode(f['events.csv']) + `${LANDING_T},fly.cumulo.vario.battery_low,0.15\n${LANDING_T + 1000},thermal_exit,\n`);
     }),
     strictErrors: ['FXF_E_STRICT'],
   },

@@ -3,10 +3,21 @@
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The package follows [SemVer](https://semver.org/);
 the format version (`formatVersion`) is stated for each package version.
 
+## [1.1.1] — 2026-11-29
+
+Format unchanged (**1.1**).
+
+### Documentation
+
+- README: new *Implementations* section (Cumulo Vario, cumulo.fly); the specification no longer names
+  applications and its examples use `com.example.recorder`.
+- Examples and conformance suite: producer `Cumulo Vario`, extension key `fly.cumulo.vario`.
+- Internal integration notes (`docs/`) removed: they now live in each application's repository.
+
 ## [1.1.0] — 2026-11-26
 
 Format **1.1**, backward-compatible with 1.0 (a 1.0 reader reports `FXF_W_NEWER_MINOR` and ignores the
-additions). Changes come from the FlightRecorder implementation review; details in appendix A of the
+additions). Changes come from the Cumulo Vario implementation review; details in appendix A of the
 specification.
 
 ### Format

@@ -77,7 +77,7 @@
     }
   ],
   "extensions": {
-    "com.flightrecorder": {
+    "fly.cumulo.vario": {
       "sessionId": 42,
       "engineVersion": "2.1"
     }

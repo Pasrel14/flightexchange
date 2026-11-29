@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Format version | **1.1** (changes from 1.0: [appendix A](#appendix-a--changes-from-10)) |
-| Status | Working draft (adopted by FlightRecorder and FlightBook) |
+| Status | Working draft, implemented (see the README) |
 | Date | 2026-11-26 |
 | Schemas | [`schema/manifest.schema.json`](schema/manifest.schema.json), [`schema/flight.schema.json`](schema/flight.schema.json) |
 
@@ -15,8 +15,8 @@ interpreted as described in RFC 2119.
 ## 1. Purpose
 
 FXF describes **one recorded flight** (paragliding, hang gliding…) in a single, self-contained, versioned file.
-It is the contract between a **producer** (today FlightRecorder, Android) and a **consumer** (today FlightBook,
-web). Neither application knows the other's internal model: this document alone is authoritative.
+It is the contract between a **producer** (typically a flight recorder) and a **consumer** (typically a
+logbook or analysis tool). Neither knows the other's internal model: this document alone is authoritative.
 
 Principles:
 
@@ -137,7 +137,7 @@ Archive inventory, readable without interpreting anything else. Schema: `schema/
   "formatVersion": "1.1",
   "flightId": "3f0b8c1e-6a5d-4c1f-9a7e-2b4d8e9f0a12",
   "createdAt": "2026-11-20T11:20:04.512Z",
-  "producer": { "name": "FlightRecorder", "version": "0.2.0", "platform": "android" },
+  "producer": { "name": "Example Recorder", "version": "0.2.0", "platform": "android" },
   "files": [
     { "path": "flight.json", "role": "flight", "mediaType": "application/json", "size": 1834, "sha256": "…" },
     { "path": "track.csv", "role": "track", "mediaType": "text/csv", "size": 412020, "sha256": "…" },
@@ -348,7 +348,7 @@ Rules:
 - same CSV rules as § 4.2, except that `t` is **non-decreasing**: several events MAY share an instant;
 - `type` matches `[a-z][a-z0-9_]*`, optionally prefixed by a reverse domain name. The list is extensible:
   a consumer MUST ignore types it does not know. Producer-specific types MUST carry the prefix
-  (`com.flightrecorder.thermal_entry`); in strict mode an unprefixed type not defined above is an error;
+  (`com.example.recorder.thermal_entry`); in strict mode an unprefixed type not defined above is an error;
 - `value` of the `*_candidate` types lies in 0–1;
 - `flight.json` → `takeoff.time` / `landing.time` remain authoritative: events document how they were found;
 - like a sensor, an invalid `events.csv` does not prevent importing the flight (`FXF_W_EVENTS_DISCARDED`).
@@ -378,7 +378,7 @@ Application-specific data, ignored by others:
 
 ```json
 "extensions": {
-  "com.flightrecorder": { "sessionId": 42, "engineVersion": "2.1" }
+  "com.example.recorder": { "sessionId": 42, "engineVersion": "2.1" }
 }
 ```
 
@@ -457,7 +457,7 @@ The exchanged content is always the `.fxf` archive, byte for byte.
 
 | Mode | How it works |
 |---|---|
-| File | Android share sheet / download → drag and drop into FlightBook |
+| File | share sheet / download on the producer → drag and drop into the consumer |
 | API | `POST /flights` with `Content-Type: application/vnd.flight-exchange+zip`; response: import report (codes § 11.4); `409` if the `id` exists with a revision ≥ |
 | Direct | same archive, another channel (Bluetooth, local network, intermediate cloud) |
 

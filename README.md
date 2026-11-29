@@ -9,14 +9,23 @@
 sensor data, and flight metadata. This package ships the specification, JSON Schemas, a conformance suite
 and a reference reader / writer / validator in TypeScript.
 
-FXF was created as the contract between **FlightRecorder** (Android, producer) and **FlightBook** (web,
-consumer), and is open to any other free-flight tool. This repository is the **source of truth**: each
-application implements it, none imposes its internal model on the others.
+FXF is open to any free-flight tool. This repository is the **source of truth**: each application implements
+it, none imposes its internal model on the others.
 
 ```
-FlightRecorder ──► flight.fxf (ZIP: manifest.json, flight.json, track.csv, sensors/…) ──► FlightBook
-   Kotlin                    this repository: specification + schemas + tests                TypeScript
+recorder ──► flight.fxf (ZIP: manifest.json, flight.json, track.csv, sensors/…) ──► logbook
+             this repository: specification + schemas + conformance suite
 ```
+
+## Implementations
+
+| Application | Platform | Role |
+|---|---|---|
+| **Cumulo Vario** | Android | producer: records flights and exports `.fxf` |
+| **[cumulo.fly](https://cumulo.fly/)** | web | consumer: flight logbook, imports `.fxf` |
+
+FXF was created as the contract between these two applications. Another implementation? Open an issue or a
+pull request to be listed here.
 
 ## Contents
 
@@ -105,8 +114,7 @@ node scripts/make-examples.ts
 ```
 
 The last command regenerates `examples/` and `tests/fixtures/` deterministically.
-Publishing: see [RELEASING.md](RELEASING.md). Integration notes for the two original applications are in
-[docs/](docs/) (in French).
+Publishing: see [RELEASING.md](RELEASING.md).
 
 ## Evolving the format
 

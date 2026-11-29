@@ -1,6 +1,6 @@
 /**
  * Jeu de conformance : chaque fichier de tests/fixtures doit produire le résultat décrit dans
- * expected.json. Les implémentations FlightRecorder (Kotlin) et FlightBook doivent passer les mêmes cas.
+ * expected.json. Toute implémentation (Kotlin, TypeScript…) doit passer les mêmes cas.
  */
 
 import { readFileSync } from 'node:fs';
