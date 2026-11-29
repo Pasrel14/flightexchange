@@ -1,6 +1,6 @@
 {
   "name": "flight-exchange",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Flight Exchange Format (FXF): an open, versioned file format for exchanging free-flight recordings (paragliding, hang gliding). Specification, JSON Schemas, conformance suite and reference reader/writer/validator.",
   "keywords": [
     "paragliding",
